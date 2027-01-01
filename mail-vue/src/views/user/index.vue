@@ -237,8 +237,11 @@
         />
       </div>
     </el-dialog>
-    <el-dialog class="account-dialog" v-if="userDetails" v-model="detailsShow" :title="t('userDetails')"  >
+    <el-dialog class="account-dialog" v-if="userDetails" v-model="detailsShow" :title="t('userDetails')">
       <div class="details">
+        <div class="email-row" :title="userDetails.email">
+          <span class="details-item-title">{{ $t('tabEmailAddress') }}:</span>{{ userDetails.email }}
+        </div>
         <div v-if="userDetails.platform || userDetails.username" class="oauth-details">
           <el-avatar :src="userDetails.avatar ?? undefined" :size="30" class="oauth-avatar"/>
           <span>{{ $t('username') }}：{{ userDetails.username }}</span>
@@ -505,7 +508,7 @@ const mySelect = ref<{toggleMenu(): void} | null>(null)
 const accountList = reactive<Account[]>([])
 const accountParams = reactive({
   size: 10,
-  num: 0,
+  num: 1,
   total: 0,
   userId: 0,
 })
@@ -607,7 +610,7 @@ function accountCurChange(e: number) {
 
 function resetAccountList() {
   accountList.length = 0
-  accountParams.num = 0
+  accountParams.num = 1
   accountParams.size = 10
   accountParams.total = 0
 }
@@ -629,6 +632,7 @@ function getAccountList(loading = false) {
     accountList.length = 0
     accountList.push(...list)
     accountParams.total = total
+  }).finally(() => {
     accountLoading.value = false
   })
 }
